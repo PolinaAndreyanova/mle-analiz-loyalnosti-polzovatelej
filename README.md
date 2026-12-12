@@ -1,4 +1,4 @@
-## mle-analiz-loyalnosti-polzovatelej
+## [mle-analiz-loyalnosti-polzovatelej](https://github.com/PolinaAndreyanova/mle-analiz-loyalnosti-polzovatelej)
 
 # Краткое описание проекта
 
@@ -15,6 +15,13 @@ source venv/Scripts/activate
 
 # Установить зависимости
 pip install -r requirements.txt
+
+# Создать копию файла .env.example
+cp .env.example .env
+
+# Вписать в файл .env реальные доступы к базе данных
+
+# Cкачать датасет final_tickets_tenge_df.csv - https://code.s3.yandex.net/datasets/final_tickets_tenge_df.csv и положить в папку data/
 
 # Запустить
 python main.py
