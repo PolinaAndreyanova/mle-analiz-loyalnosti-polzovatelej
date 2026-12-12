@@ -215,13 +215,11 @@ class DataProcessor:
             'device_type_canonical',
             'region_name',
             'event_type_main',
-            'orders_count',
             'avg_revenue_rub',
             'avg_days_since_prev',
             'day_name',
             'orders_segment'
         ]].phik_matrix(interval_cols=[
-            'orders_count',
             'avg_revenue_rub',
             'avg_days_since_prev'
         ])[['orders_segment']]
