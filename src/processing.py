@@ -169,13 +169,16 @@ class DataProcessor:
 
         df_hypothesis_1_result = df_hypothesis_1[(df_hypothesis_1['event_type_main'] == 'спорт') | (df_hypothesis_1['event_type_main'] == 'концерты')]
 
+        sport_mean = df_hypothesis_1_result[df_hypothesis_1_result['event_type_main'] == 'спорт']['mean'].values[0]
+        concert_mean = df_hypothesis_1_result[df_hypothesis_1_result['event_type_main'] == 'концерты']['mean'].values[0]
+
         df_hypothesis_2 = df.groupby('region_name')['is_two'].agg(['count', 'mean']).reset_index().sort_values(by='count', ascending=False)
 
         df_hypothesis_2_result = df_hypothesis_2.head(10)
 
         return {
             'retention': retention,
-            'hypotheses': [False, False]
+            'hypotheses': [sport_mean > concert_mean, df_hypothesis_2_result['mean'].is_monotonic_decreasing]
         }
 
     def get_order_segment(self, count):
@@ -215,7 +218,6 @@ class DataProcessor:
             'orders_count',
             'avg_revenue_rub',
             'avg_days_since_prev',
-            'is_two',
             'day_name',
             'orders_segment'
         ]].phik_matrix(interval_cols=[
